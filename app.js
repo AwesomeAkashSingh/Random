@@ -774,8 +774,9 @@ const ongoingRows = pool.filter(i => startState(i) === 'ongoing').sort((a, b) =>
 const upcomingRows = pool.filter(i => startState(i) === 'upcoming' && (isDash(i.startRaw) || startKey(i) <= nowMs + UPCOMING_DAYS * 864e5)).sort((a, b) => startKey(a) - startKey(b) || endKey(a) - endKey(b));
 
         renderAnnouncements(announcements);
-          renderOngoing(ongoingRows);
-          renderUpcoming(upcomingRows);
+          activityCache = { ongoing: ongoingRows, upcoming: upcomingRows, subjects: [...new Set(normalized.map(subjectOf).filter(Boolean))].sort((a, b) => a.localeCompare(b)) };
+selectedSubjects = new Set([...selectedSubjects].filter(s => activityCache.subjects.includes(s)));
+subjectsChanged();
         renderWebinars(webinarRows);
 
         fillModalList('announcementsModalList', announcements, 'Announcement');
