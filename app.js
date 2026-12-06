@@ -676,6 +676,7 @@ function subjectsChanged() {
   renderSubjectChips();
   renderOngoing(activityCache.ongoing.filter(matchesSubjects));
   renderUpcoming(activityCache.upcoming.filter(matchesSubjects));
+      renderWebinars(pickWebinars(activityCache.webinars.filter(matchesSubjects)));
 }
 
     function fillModalList(elementId, items, kind) {
@@ -775,7 +776,6 @@ const upcomingRows = pool.filter(i => startState(i) === 'upcoming' && (isDash(i.
           activityCache = { ongoing: ongoingRows, upcoming: upcomingRows, webinars: upcomingWebinars, subjects: [...new Set(normalized.map(subjectOf).filter(Boolean))].sort((a, b) => a.localeCompare(b)) };
 selectedSubjects = new Set([...selectedSubjects].filter(s => activityCache.subjects.includes(s)));
 subjectsChanged();
-          renderWebinars(pickWebinars(activityCache.webinars.filter(matchesSubjects)));
 
         fillModalList('announcementsModalList', announcements, 'Announcement');
         fillModalList('deadlinesModalList', nearTermDeadlines, 'Deadline');
@@ -828,3 +828,8 @@ btn.classList.add('active');
     });
   }
 }
+
+function syncThemeIcon() { const b = document.getElementById('themeToggle'); if (b) b.textContent = document.documentElement.dataset.theme === 'dark' ? '☀️' : '🌙'; }
+function toggleTheme() { const d = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = d; try { localStorage.setItem('theme', d); } catch (e) {} syncThemeIcon(); }
+syncThemeIcon();
+
