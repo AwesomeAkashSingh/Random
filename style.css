@@ -829,3 +829,7 @@
 }
 
 }
+
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.chip-btn { border: 1px solid var(--border); background: #eef3ff; color: var(--text); padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 0.9rem; cursor: pointer; }
+.chip-btn.active { background: linear-gradient(90deg, var(--primary), var(--primary-2)); color: #fff; border-color: transparent; }
