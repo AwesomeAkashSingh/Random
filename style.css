@@ -830,6 +830,35 @@
 
 }
 
-.chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.chip-btn { border: 1px solid var(--border); background: #eef3ff; color: var(--text); padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 0.9rem; cursor: pointer; }
-.chip-btn.active { background: linear-gradient(90deg, var(--primary), var(--primary-2)); color: #fff; border-color: transparent; }
+/* ---- compact top ---- */
+header { position: relative; padding: 10px 56px; } header h1 { font-size: 1.4rem; } .container { margin-top: 12px; }
+.theme-toggle { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border: none; border-radius: 50%; background: rgba(255,255,255,.22); color: #fff; font-size: 16px; line-height: 1; cursor: pointer; }
+.theme-toggle:hover { background: rgba(255,255,255,.35); }
+#quick-links { padding: 10px 14px; } #quick-links .button-row { gap: 4px; }
+#quick-links .button-row button, #quick-links .tab { padding: 8px 14px; font-size: 13px; border-radius: 10px; margin: 2px; min-width: 0; box-shadow: 0 3px 8px rgba(0,0,0,.10); }
+#quick-links .btn-icon { margin-right: 4px; }
+#quick-links .tabs-wrap { margin-top: 8px; padding: 8px 0 0; border-top: 1px solid var(--border); } #quick-links .tab-row { gap: 6px; } #quick-links .tab { min-width: 78px; }
+
+/* ---- subject chips: centered, distinct look ---- */
+#subject-filter { padding: 10px 14px; }
+.chip-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0; }
+.chip-btn { border: 2px solid #14b8a6; background: transparent; color: #0f766e; padding: 4px 12px; border-radius: 8px; font-weight: 700; font-size: .8rem; cursor: pointer; transition: background .15s; }
+.chip-btn:hover { background: #ccfbf1; } .chip-btn.active { background: #14b8a6; color: #fff; } .chip-btn.active::before { content: '✓ '; }
+
+/* ---- dark mode ---- */
+[data-theme=dark] { --bg:#0e1522; --card:#172033; --text:#e4ebf7; --muted:#9aaac4; --primary:#4d94e6; --primary-2:#3a78c4; --primary-3:#22324f; --soft:#1b2740; --shadow:0 12px 30px rgba(0,0,0,.45); --shadow-soft:0 8px 18px rgba(0,0,0,.35); --border:#2b3b5a; }
+[data-theme=dark] body { background: linear-gradient(180deg,#0e1522,#0b111c); }
+[data-theme=dark] header { background: linear-gradient(90deg,#1e3a66,#2a5a94); }
+[data-theme=dark] .tab:not(.active) { background:#243350; color:var(--text); }
+[data-theme=dark] .section h3, [data-theme=dark] a, [data-theme=dark] .study-link { color:#8fc1ff; }
+[data-theme=dark] .deadline-title, [data-theme=dark] .webinar-title, [data-theme=dark] .course-name, [data-theme=dark] .exam-value, [data-theme=dark] .modal-item strong, [data-theme=dark] .abbr-line { color:#e4ebf7; }
+[data-theme=dark] .course-code, [data-theme=dark] .exam-label, [data-theme=dark] .announcement-detail { color:#9fb3d4; }
+[data-theme=dark] .schedule-card, [data-theme=dark] .deadline-card, [data-theme=dark] .webinar-card { background: linear-gradient(180deg,#1c2a44,#17233a); }
+[data-theme=dark] .abbr-line, [data-theme=dark] .empty-state, [data-theme=dark] .modal-item, [data-theme=dark] .exam-box, [data-theme=dark] .study-link, [data-theme=dark] .ghost-button { background:#1b2740; border-color:#2b3b5a; }
+[data-theme=dark] .tag, [data-theme=dark] .announcement-pill, [data-theme=dark] .deadline-pill { background:#223756; color:#8fc1ff; }
+[data-theme=dark] .announcement-panel { background:#1a2640; } [data-theme=dark] .announcement-viewport { background:rgba(23,32,51,.75); border-color:#2b3b5a; }
+[data-theme=dark] .announcement-item { background:#172033; color:#c9d8f2; border-color:#2b3b5a; } [data-theme=dark] .announcement-item:nth-child(odd) { background:#1b2740; }
+[data-theme=dark] .note, [data-theme=dark] .announcement-label { background:#4a3f12; color:#ffe08a; border-color:#6b5a1e; }
+[data-theme=dark] .modal-box { background:var(--card); color:var(--text); }
+[data-theme=dark] .chip-btn { border-color:#2dd4bf; color:#5eead4; } [data-theme=dark] .chip-btn:hover { background:rgba(45,212,191,.15); }
+[data-theme=dark] .chip-btn.active { background:#14b8a6; color:#04302b; }
