@@ -737,8 +737,6 @@ const webinarRows = in3Days.length ? in3Days : upcomingWebinars.slice(0, 12);
           
         const deadlineRows = normalized.filter(isDeadlineRow);
 
-        const upcomingDeadlines = getUpcomingDeadlines(deadlineRows);
-
         const fortyEightHoursMs = 48 * 60 * 60 * 1000;
         const nowMs = Date.now();
         const nearTermDeadlines = deadlineRows
@@ -752,7 +750,6 @@ const ongoingRows = pool.filter(i => startState(i) === 'ongoing').sort((a, b) =>
 const upcomingRows = pool.filter(i => startState(i) === 'upcoming' && (isDash(i.startRaw) || startKey(i) <= nowMs + UPCOMING_DAYS * 864e5)).sort((a, b) => startKey(a) - startKey(b) || endKey(a) - endKey(b));
 
         renderAnnouncements(announcements);
-        renderDeadlines(upcomingDeadlines);
           renderOngoing(ongoingRows);
           renderUpcoming(upcomingRows);
         renderWebinars(webinarRows);
@@ -769,9 +766,6 @@ if (nearTermDeadlines.length) {
 }
       } catch (error) {
         console.error('Google Sheet load failed:', error);
-        document.getElementById('deadlineStatus').textContent = 'Could not load the sheet right now. Check that it is published or publicly accessible.';
-        renderAnnouncements([]);
-        renderDeadlines([]);
           renderOngoing([]); document.getElementById('ongoingStatus').textContent = 'Could not load the sheet right now.';
           renderUpcoming([]); document.getElementById('upcomingStatus').textContent = 'Could not load the sheet right now.';
         renderWebinars([]);
