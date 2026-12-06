@@ -290,14 +290,6 @@ if (main && tabId === 'sem2') {
       dec: 11, december: 11
     };
 
-    function toDateKey(dateObj) {
-      if (!dateObj) return '';
-      const y = dateObj.getFullYear();
-      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
-      const d = String(dateObj.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
-    }
-
     function startOfLocalDay(dateObj) {
       return new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate(), 0, 0, 0, 0);
     }
@@ -551,43 +543,6 @@ track.appendChild(row);
       }
     }
 
-    function renderDeadlines(items) {
-      const grid = document.getElementById('topDeadlinesGrid');
-      const status = document.getElementById('deadlineStatus');
-      grid.innerHTML = '';
-
-      if (!items.length) {
-        status.textContent = 'No upcoming deadlines found in the Google Sheet.';
-        return;
-      }
-
-      status.textContent = `${items.length} upcoming deadline${items.length === 1 ? '' : 's'} loaded.`;
-
-      items.forEach((item, index) => {
-        const card = document.createElement('div');
-        card.className = 'deadline-card';
-        if (index < 3) card.classList.add('top');
-
-        const title = document.createElement('h3');
-        title.className = 'deadline-title';
-        title.textContent = `${item.subject ? item.subject + ' — ' : ''}${item.event}`;
-
-        const meta1 = document.createElement('div');
-        meta1.className = 'deadline-meta';
-        meta1.textContent = `Due: ${formatDateTime(item.endObj)}`;
-
-        card.append(title, meta1);
-        if (item.moredetails) {
-          const meta2 = document.createElement('div');
-          meta2.className = 'deadline-meta';
-          meta2.textContent = item.moredetails;
-          card.appendChild(meta2);
-        }
-
-        grid.appendChild(card);
-      });
-    }
-
     function renderWebinars(items) {
       const grid = document.getElementById('webinarGrid');
       grid.innerHTML = '';
@@ -661,8 +616,6 @@ const subjectOf = i => (i.subject || '').trim();
 const matchesSubjects = i => !selectedSubjects.size || !subjectOf(i) || selectedSubjects.has(subjectOf(i));
 const pickWebinars = list => { const soon = list.filter(i => (i.startObj || i.endObj).getTime() <= Date.now() + 3 * 864e5); return soon.length ? soon : list.slice(0, 12); };
 
-function toggleSubjectPicker() { const b = document.getElementById('subjectChips'); b.style.display = b.style.display === 'none' ? 'flex' : 'none'; }
-
 function renderSubjectChips() {
   const box = document.getElementById('subjectChips'); if (!box) return;
   box.innerHTML = '';
@@ -702,32 +655,6 @@ const announcementLines = kind === 'Announcement'
 box.innerHTML = `<strong>${title}</strong>${announcementLines}${deadlineLine}${webinarLines}${body}`;
         list.appendChild(box);
       });
-    }
-
-    function getUpcomingDeadlines(deadlineRows) {
-      const now = Date.now();
-      const active = deadlineRows
-        .filter(item => item.endObj && item.endObj.getTime() >= now)
-        .sort((a, b) => a.endObj - b.endObj);
-
-      const buckets = new Map();
-
-      for (const item of active) {
-        const subject = (item.subject || 'General').trim() || 'General';
-        const dayKey = toDateKey(item.endObj);
-        if (!buckets.has(subject)) buckets.set(subject, []);
-        buckets.get(subject).push({ ...item, dayKey });
-      }
-
-      const selected = [];
-      for (const items of buckets.values()) {
-        items.sort((a, b) => a.endObj - b.endObj);
-        const earliestDay = items[0].dayKey;
-        selected.push(...items.filter(item => item.dayKey === earliestDay));
-      }
-
-      selected.sort((a, b) => a.endObj - b.endObj);
-      return selected;
     }
 
     async function loadGoogleSheet() {
