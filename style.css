@@ -34,24 +34,9 @@
     }
 
     header h1 { margin: 0; font-size: 2rem; }
-    header p { margin: 10px 0 0; font-size: 1.05rem; opacity: 0.96; }
-
-    .banner {
-      background: linear-gradient(90deg, #fff5c9 0%, #fff8da 100%);
-      border-bottom: 1px solid #f2dda0;
-      padding: 20px 16px 24px;
-      text-align: center;
-    }
 
 .btn-icon { width: 1.15em; height: 1.15em; vertical-align: -0.2em; margin-right: 6px; }
-    
-    .banner h2 {
-      margin: 0 0 14px;
-      font-size: 1.55rem;
-      color: #7b5b00;
-    }
 
-    .banner-row,
     .tab-row,
     .button-row {
       display: flex;
@@ -469,10 +454,6 @@
       overflow: hidden;
     }
 
-    .deadline-card.top {
-      border-left: 6px solid var(--primary);
-    }
-
     .deadline-title,
     .webinar-title {
       margin: 0 0 6px;
@@ -622,8 +603,6 @@
 
     @media (max-width: 720px) {
       header h1 { font-size: 1.55rem; }
-      header p { font-size: 0.98rem; }
-      .banner h2 { font-size: 1.2rem; }
       .animated-button,
       .telegram-button,
       .whatsapp-button,
