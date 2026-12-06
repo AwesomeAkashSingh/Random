@@ -45,7 +45,7 @@
 
 <div id="sem3" class="tab-content active">
 
-<div class="section" id="live-updates-card">
+<div class="section" id="live-updates-card" style="display:none">
       <div class="section-header-line">
         <h2>📢 Live Announcements</h2>
         <span class="note">Auto-refreshes from Google Sheet</span>
@@ -64,12 +64,8 @@
     </div>
 
 <div class="section" id="subject-filter">
-  <div class="section-header-line">
-    <h2>🎯 My Subjects</h2>
-    <button class="chip-btn" id="subjectFilterToggle" onclick="toggleSubjectPicker()">Select your subjects ▾</button>
-  </div>
-  <div class="loading" id="subjectFilterStatus">Showing updates for all subjects.</div>
-  <div class="chip-row" id="subjectChips" style="display:none"></div>
+  <h2>🎯 Choose the subjects you want to see updates for</h2>
+  <div class="chip-row" id="subjectChips"></div>
 </div>
   
 <div class="section" id="ongoing-card">
