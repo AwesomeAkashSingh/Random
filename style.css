@@ -61,7 +61,7 @@
       gap: 16px;
     }
 
-    .button-row { gap: 18px; }
+    .button-row { gap: 10px; }
 
 .study-links{
   display:flex;
