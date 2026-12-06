@@ -472,6 +472,7 @@ if (hasTime) {
     }
 
     function renderAnnouncements(items) {
+        document.getElementById('live-updates-card').style.display = items.length ? '' : 'none';
       const track = document.getElementById('announcementTrack');
       track.innerHTML = '';
 
