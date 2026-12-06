@@ -668,9 +668,7 @@ function renderSubjectChips() {
   const mk = (label, active, fn) => { const b = document.createElement('button'); b.className = 'chip-btn' + (active ? ' active' : ''); b.textContent = label; b.onclick = fn; box.appendChild(b); };
   mk('All', !selectedSubjects.size, () => { selectedSubjects.clear(); subjectsChanged(); });
   activityCache.subjects.forEach(s => mk(s, selectedSubjects.has(s), () => { selectedSubjects.has(s) ? selectedSubjects.delete(s) : selectedSubjects.add(s); subjectsChanged(); }));
-  const n = selectedSubjects.size;
-  document.getElementById('subjectFilterStatus').textContent = n ? `Showing updates for ${n} subject${n === 1 ? '' : 's'}: ${[...selectedSubjects].join(', ')}` : 'Showing updates for all subjects.';
-}
+  }
 
 function subjectsChanged() {
   try { localStorage.setItem('sem3Subjects', JSON.stringify([...selectedSubjects])); } catch (e) {}
