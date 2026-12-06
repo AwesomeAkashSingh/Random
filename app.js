@@ -655,10 +655,11 @@ status.textContent = items.length ? `${items.length} ${items.length === 1 ? one 
 const renderOngoing = items => renderActivities(items, 'ongoingGrid', 'ongoingStatus', 'Started on', 'ongoing activity', 'ongoing activities');
 const renderUpcoming = items => renderActivities(items, 'upcomingGrid', 'upcomingStatus', 'Starts on', 'upcoming activity', 'upcoming activities');
 
-let selectedSubjects = new Set(), activityCache = { ongoing: [], upcoming: [], subjects: [] };
+let selectedSubjects = new Set(), activityCache = { ongoing: [], upcoming: [], webinars: [], subjects: [] };
 try { selectedSubjects = new Set(JSON.parse(localStorage.getItem('sem3Subjects') || '[]')); } catch (e) {}
 const subjectOf = i => (i.subject || '').trim();
 const matchesSubjects = i => !selectedSubjects.size || !subjectOf(i) || selectedSubjects.has(subjectOf(i));
+const pickWebinars = list => { const soon = list.filter(i => (i.startObj || i.endObj).getTime() <= Date.now() + 3 * 864e5); return soon.length ? soon : list.slice(0, 12); };
 
 function toggleSubjectPicker() { const b = document.getElementById('subjectChips'); b.style.display = b.style.display === 'none' ? 'flex' : 'none'; }
 
@@ -755,8 +756,6 @@ const endObj = parseFlexibleDate(endRaw, 'end');
         const announcements = normalized.filter(isAnnouncementRow);
         const wKey = i => i.startObj || i.endObj;
 const upcomingWebinars = normalized.filter(isWebinarRow).filter(i => wKey(i) && wKey(i).getTime() >= Date.now()).sort((a, b) => wKey(a) - wKey(b));
-const in3Days = upcomingWebinars.filter(i => wKey(i).getTime() <= Date.now() + 3 * 24 * 60 * 60 * 1000);
-const webinarRows = in3Days.length ? in3Days : upcomingWebinars.slice(0, 12);
           
         const deadlineRows = normalized.filter(isDeadlineRow);
 
@@ -773,10 +772,10 @@ const ongoingRows = pool.filter(i => startState(i) === 'ongoing').sort((a, b) =>
 const upcomingRows = pool.filter(i => startState(i) === 'upcoming' && (isDash(i.startRaw) || startKey(i) <= nowMs + UPCOMING_DAYS * 864e5)).sort((a, b) => startKey(a) - startKey(b) || endKey(a) - endKey(b));
 
         renderAnnouncements(announcements);
-          activityCache = { ongoing: ongoingRows, upcoming: upcomingRows, subjects: [...new Set(normalized.map(subjectOf).filter(Boolean))].sort((a, b) => a.localeCompare(b)) };
+          activityCache = { ongoing: ongoingRows, upcoming: upcomingRows, webinars: upcomingWebinars, subjects: [...new Set(normalized.map(subjectOf).filter(Boolean))].sort((a, b) => a.localeCompare(b)) };
 selectedSubjects = new Set([...selectedSubjects].filter(s => activityCache.subjects.includes(s)));
 subjectsChanged();
-        renderWebinars(webinarRows);
+          renderWebinars(pickWebinars(activityCache.webinars.filter(matchesSubjects)));
 
         fillModalList('announcementsModalList', announcements, 'Announcement');
         fillModalList('deadlinesModalList', nearTermDeadlines, 'Deadline');
