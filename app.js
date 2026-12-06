@@ -637,8 +637,8 @@ const fmtStart = i => isDash(i.startRaw) ? 'To be announced' : !i.startObj ? 'â€
 function renderActivities(items, gridId, statusId, startLabel, one, many) {
   const grid = document.getElementById(gridId), status = document.getElementById(statusId);
   grid.innerHTML = '';
-  status.textContent = items.length ? `${items.length} ${items.length === 1 ? one : many}.` : `No ${many} right now.`;
-  items.forEach(item => {
+status.textContent = items.length ? `${items.length} ${items.length === 1 ? one : many}.` : `No ${many} right now${selectedSubjects.size ? ' for your selected subjects' : ''}.`;
+    items.forEach(item => {
     const card = document.createElement('div'); card.className = 'deadline-card';
     const title = document.createElement('h3'); title.className = 'deadline-title';
     title.textContent = `${item.subject ? item.subject + ' â€” ' : ''}${item.event}`;
@@ -653,6 +653,30 @@ function renderActivities(items, gridId, statusId, startLabel, one, many) {
 }
 const renderOngoing = items => renderActivities(items, 'ongoingGrid', 'ongoingStatus', 'Started on', 'ongoing activity', 'ongoing activities');
 const renderUpcoming = items => renderActivities(items, 'upcomingGrid', 'upcomingStatus', 'Starts on', 'upcoming activity', 'upcoming activities');
+
+let selectedSubjects = new Set(), activityCache = { ongoing: [], upcoming: [], subjects: [] };
+try { selectedSubjects = new Set(JSON.parse(localStorage.getItem('sem3Subjects') || '[]')); } catch (e) {}
+const subjectOf = i => (i.subject || '').trim();
+const matchesSubjects = i => !selectedSubjects.size || !subjectOf(i) || selectedSubjects.has(subjectOf(i));
+
+function toggleSubjectPicker() { const b = document.getElementById('subjectChips'); b.style.display = b.style.display === 'none' ? 'flex' : 'none'; }
+
+function renderSubjectChips() {
+  const box = document.getElementById('subjectChips'); if (!box) return;
+  box.innerHTML = '';
+  const mk = (label, active, fn) => { const b = document.createElement('button'); b.className = 'chip-btn' + (active ? ' active' : ''); b.textContent = label; b.onclick = fn; box.appendChild(b); };
+  mk('All', !selectedSubjects.size, () => { selectedSubjects.clear(); subjectsChanged(); });
+  activityCache.subjects.forEach(s => mk(s, selectedSubjects.has(s), () => { selectedSubjects.has(s) ? selectedSubjects.delete(s) : selectedSubjects.add(s); subjectsChanged(); }));
+  const n = selectedSubjects.size;
+  document.getElementById('subjectFilterStatus').textContent = n ? `Showing updates for ${n} subject${n === 1 ? '' : 's'}: ${[...selectedSubjects].join(', ')}` : 'Showing updates for all subjects.';
+}
+
+function subjectsChanged() {
+  try { localStorage.setItem('sem3Subjects', JSON.stringify([...selectedSubjects])); } catch (e) {}
+  renderSubjectChips();
+  renderOngoing(activityCache.ongoing.filter(matchesSubjects));
+  renderUpcoming(activityCache.upcoming.filter(matchesSubjects));
+}
 
     function fillModalList(elementId, items, kind) {
       const list = document.getElementById(elementId);
