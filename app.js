@@ -624,12 +624,31 @@ function renderSubjectChips() {
   activityCache.subjects.forEach(s => mk(s, selectedSubjects.has(s), () => { selectedSubjects.has(s) ? selectedSubjects.delete(s) : selectedSubjects.add(s); subjectsChanged(); }));
   }
 
+function renderDueSoon(items) {
+  const card = document.getElementById('due-soon-card'); if (!card) return;
+  card.style.display = items.length ? '' : 'none';
+  document.getElementById('dueSoonCount').textContent = items.length;
+  const list = document.getElementById('dueSoonList'); list.innerHTML = '';
+  const now = new Date(), tomorrow = new Date(now.getTime() + 864e5);
+  items.forEach(item => {
+    const d = item.endObj, hrs = (d - now) / 36e5;
+    const day = d.toDateString() === now.toDateString() ? 'Today' : d.toDateString() === tomorrow.toDateString() ? 'Tomorrow' : formatDate(d);
+    const row = document.createElement('div'); row.className = 'due-row' + (hrs < 12 ? ' urgent' : '');
+    row.innerHTML = '<b></b><span></span><em></em>';
+    row.children[0].textContent = `${item.subject ? item.subject + ' — ' : ''}${item.event}`;
+    row.children[1].textContent = `${day}, ${d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}`;
+    row.children[2].textContent = hrs < 1 ? `in ${Math.max(1, Math.round(hrs * 60))} min` : `in ${Math.round(hrs)} h`;
+    list.appendChild(row);
+  });
+}
+
 function subjectsChanged() {
   try { localStorage.setItem('sem3Subjects', JSON.stringify([...selectedSubjects])); } catch (e) {}
   renderSubjectChips();
   renderOngoing(activityCache.ongoing.filter(matchesSubjects));
   renderUpcoming(activityCache.upcoming.filter(matchesSubjects));
       renderWebinars(pickWebinars(activityCache.webinars.filter(matchesSubjects)));
+      renderDueSoon(activityCache.dueSoon.filter(matchesSubjects));
 }
 
     function fillModalList(elementId, items, kind) {
@@ -700,7 +719,7 @@ const ongoingRows = pool.filter(i => startState(i) === 'ongoing').sort((a, b) =>
 const upcomingRows = pool.filter(i => startState(i) === 'upcoming' && (isDash(i.startRaw) || startKey(i) <= nowMs + UPCOMING_DAYS * 864e5)).sort((a, b) => startKey(a) - startKey(b) || endKey(a) - endKey(b));
 
         renderAnnouncements(announcements);
-          activityCache = { ongoing: ongoingRows, upcoming: upcomingRows, webinars: upcomingWebinars, subjects: [...new Set(normalized.map(subjectOf).filter(Boolean))].sort((a, b) => a.localeCompare(b)) };
+          activityCache = { ongoing: ongoingRows, upcoming: upcomingRows, webinars: upcomingWebinars, dueSoon: nearTermDeadlines, subjects: [...new Set(normalized.map(subjectOf).filter(Boolean))].sort((a, b) => a.localeCompare(b)) };
 selectedSubjects = new Set([...selectedSubjects].filter(s => activityCache.subjects.includes(s)));
 subjectsChanged();
 
