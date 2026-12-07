@@ -841,3 +841,10 @@ header { position: relative; padding: 10px 56px; } header h1 { font-size: 1.4rem
 [data-theme=dark] .modal-box { background:var(--card); color:var(--text); }
 [data-theme=dark] .chip-btn { border-color:#2dd4bf; color:#5eead4; } [data-theme=dark] .chip-btn:hover { background:rgba(45,212,191,.15); }
 [data-theme=dark] .chip-btn.active { background:#14b8a6; color:#04302b; }
+
+#due-soon-card { padding: 10px 14px; }
+.due-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 6px 10px; margin-top: 6px; border-left: 4px solid #f59e0b; border-radius: 8px; background: var(--soft); font-size: .9rem; }
+.due-row.urgent { border-left-color: #e5484d; } .due-row b { color: var(--text); } .due-row span { color: var(--muted); }
+.due-row em { font-style: normal; font-weight: 700; color: #b45309; } .due-row.urgent em { color: #e5484d; }
+[data-theme=dark] .due-row em { color: #fbbf24; } [data-theme=dark] .due-row.urgent em { color: #ff8a8f; }
+
